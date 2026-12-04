@@ -25,16 +25,42 @@ export function findChrome(): string {
 export function defaultBrowserConfig(): BrowserConfig {
   const headless =
     (process.env.WATCHES_HEADLESS ?? process.env.HARNESS_HEADLESS) !== "0";
+  const args = [
+    "-y",
+    "chrome-devtools-mcp@latest",
+    `--executablePath=${findChrome()}`,
+    ...(headless ? ["--headless"] : []),
+    "--isolated",
+    "--no-usage-statistics",
+  ];
+
+  const extra = (process.env.WATCHES_CHROME_ARGS ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  for (const arg of extra) args.push(`--chromeArg=${arg}`);
+
+  // Chrome refuses to start as root unless the sandbox is disabled. Prefer a
+  // non-root service user; this keeps a root PM2/systemd unit working.
+  const runningAsRoot =
+    typeof process.getuid === "function" && process.getuid() === 0;
+  const configured = process.env.WATCHES_NO_SANDBOX;
+  const noSandbox =
+    configured === undefined || configured === ""
+      ? runningAsRoot
+        ? "1"
+        : "0"
+      : configured;
+  if (noSandbox === "1") {
+    args.push(
+      "--chromeArg=--no-sandbox",
+      "--chromeArg=--disable-setuid-sandbox",
+    );
+  }
+
   return {
     command: process.env.WATCHES_BROWSER_COMMAND ?? "npx",
-    args: [
-      "-y",
-      "chrome-devtools-mcp@latest",
-      `--executablePath=${findChrome()}`,
-      ...(headless ? ["--headless"] : []),
-      "--isolated",
-      "--no-usage-statistics",
-    ],
+    args,
   };
 }
 

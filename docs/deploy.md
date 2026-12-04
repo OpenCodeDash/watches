@@ -47,6 +47,22 @@ sudo systemctl enable --now watches
 curl -s http://127.0.0.1:7333/health
 ```
 
+## PM2
+
+If the host runs the service under PM2 (including as root), pull and restart with:
+
+```sh
+cd /srv/watches
+git pull --ff-only
+npm ci
+pm2 restart watches --update-env
+pm2 describe watches
+```
+
+or `bash scripts/deploy-pm2.sh`. Chrome refuses to start as root, so the browser config
+auto-enables `--no-sandbox` when it detects uid 0; set `WATCHES_NO_SANDBOX=0` to refuse.
+Prefer a dedicated non-root service user for production.
+
 ## Backdash and dash
 
 - Backdash: set `WATCHES_URL=http://127.0.0.1:7333` and `WATCHES_TOKEN` to the same token.

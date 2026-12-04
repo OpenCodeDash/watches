@@ -45,6 +45,8 @@ npm run dev        # start the service
 | `WATCHES_TOKEN` | unset | Bearer token; unauthenticated when unset (warns) |
 | `WATCHES_CONCURRENCY` | `2` | Concurrent checks |
 | `WATCHES_HEADLESS` | `1` | Set `0` for a visible browser while debugging |
+| `WATCHES_NO_SANDBOX` | auto | Auto-enabled when running as root; set `0` to refuse |
+| `WATCHES_CHROME_ARGS` | unset | Comma-separated extra Chrome args |
 | `WATCH_MODEL` | `opencode-go-gpt-5.6-luna` | Responses-API model used per check |
 | `WATCH_MIN_CONFIDENCE` | `0.5` | Below this the check is `unknown` |
 | `WATCH_INPUT_COST_PER_1K` | `0` | Optional $/1k input tokens for cost capture |
@@ -72,6 +74,8 @@ verified Responses + JSON-schema model once confirmed. Unchanged pages skip the 
   stored script.
 - Per-host request spacing, jitter, and exponential backoff; no CAPTCHA bypass and no logged-in
   sites in v1.
+- Running the service as root auto-enables Chrome `--no-sandbox` (Chrome refuses root otherwise);
+  prefer a dedicated non-root service user.
 - Gotify credentials come from the environment, are redacted from errors, and `.env` is
   gitignored.
 - Residual risk: a malicious page can try to influence the model's extraction. Alerts link to
