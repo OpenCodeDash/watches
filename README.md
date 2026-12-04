@@ -55,7 +55,7 @@ npm run dev        # start the service
 | `WATCHES_MAX_JSONLD_CHARS` | `6000` | JSON-LD evidence cap |
 | `WATCHES_MAX_TEXT_CHARS` | `8000` | Visible-text evidence cap |
 | `WATCHES_HOST_MIN_GAP_MS` | `5000` | Minimum gap between requests to one host |
-| `ROUTER_BASE_URL` | `http://192.168.68.51:3005/v1` | LLM router base URL |
+| `ROUTER_BASE_URL` | `http://127.0.0.1:3005/v1` | LLM router base URL |
 | `ROUTER_API_KEY` | unset | Bearer token sent to the router |
 | `GOTIFY_URL` | unset | Gotify base URL |
 | `GOTIFY_TOKEN` | unset | Gotify app token |

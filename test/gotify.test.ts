@@ -60,7 +60,7 @@ test("throws when gotify is not configured", async () => {
 });
 
 test("redacts the token from errors", async () => {
-  const token = "gtfya.secret-token";
+  const token = "secret-token";
   const fetchImpl = (async () => {
     throw new Error(`network failed for ${token}`);
   }) as typeof fetch;

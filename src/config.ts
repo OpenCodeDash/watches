@@ -61,7 +61,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     token: env.WATCHES_TOKEN,
     gotifyUrl: env.GOTIFY_URL,
     gotifyToken: env.GOTIFY_TOKEN,
-    routerBaseUrl: env.ROUTER_BASE_URL ?? "http://192.168.68.51:3005/v1",
+    routerBaseUrl: env.ROUTER_BASE_URL ?? "http://127.0.0.1:3005/v1",
     routerApiKey: env.ROUTER_API_KEY,
     model: env.WATCH_MODEL ?? "opencode-go-gpt-5.6-luna",
     chromePath: env.CHROME_PATH,
