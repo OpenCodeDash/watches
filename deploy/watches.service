@@ -1,0 +1,26 @@
+[Unit]
+Description=Watches recurring page monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=watches
+Group=watches
+WorkingDirectory=/srv/watches
+Environment=HOME=/srv/watches
+EnvironmentFile=/srv/watches/.env
+ExecStart=/run/current-system/sw/bin/npm run start
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+# Keep the checkout and data writable; everything else read-only.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/watches/watches-data /srv/watches/.cache
+
+[Install]
+WantedBy=multi-user.target

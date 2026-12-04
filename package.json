@@ -1,0 +1,26 @@
+{
+  "name": "watches",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recurring page watches: model-read state, deterministic triggers, Gotify alerts.",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "start": "tsx src/main.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "volta": {
+    "node": "24.15.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
